@@ -9,19 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Type-check code with mypy ([#14](https://github.com/JstnMcBrd/ray-tracer/pull/14))
 - Support exporting every image type that Pillow supports ([#15](https://github.com/JstnMcBrd/ray-tracer/pull/15))
 - Export images all-at-once instead of one pixel at a time ([#15](https://github.com/JstnMcBrd/ray-tracer/pull/15))
 - Use native `imap` instead of patched `istarmap` for multiprocessing ([#17](https://github.com/JstnMcBrd/ray-tracer/pull/17))
 - Simplify raycasting ([#17](https://github.com/JstnMcBrd/ray-tracer/pull/17))
-- Vectorize some calculations with numpy ([#19](https://github.com/JstnMcBrd/ray-tracer/pull/19))
+- Vectorize some calculations with `numpy` ([#19](https://github.com/JstnMcBrd/ray-tracer/pull/19))
 - Use standardized `__main__.py` entrypoint ([#20](https://github.com/JstnMcBrd/ray-tracer/pull/20))
 - Clip color in-place to save memory ([#20](https://github.com/JstnMcBrd/ray-tracer/pull/20))
-- Lint code with ruff instead of PyLint ([#22](https://github.com/JstnMcBrd/ray-tracer/pull/22))
-- Type-check code with ty instead of mypy ([#84](https://github.com/JstnMcBrd/ray-tracer/pull/84))
+- Lint code with `ruff` instead of PyLint ([#22](https://github.com/JstnMcBrd/ray-tracer/pull/22))
+- Type-check code with `ty` ([#14](https://github.com/JstnMcBrd/ray-tracer/pull/14), [#84](https://github.com/JstnMcBrd/ray-tracer/pull/84))
 - Use `time.perf_counter` instead of `datetime.now` ([#85](https://github.com/JstnMcBrd/ray-tracer/pull/85))
-- Upgrade to Python 3.14 ([#86](https://github.com/JstnMcBrd/ray-tracer/pull/86))
-- Format code with ruff ([#87](https://github.com/JstnMcBrd/ray-tracer/pull/87), [#91](https://github.com/JstnMcBrd/ray-tracer/pull/91))
+- Upgrade to Python 3.15 ([#86](https://github.com/JstnMcBrd/ray-tracer/pull/86), [#239](https://github.com/JstnMcBrd/ray-tracer/pull/239))
+- Format code with `ruff` ([#87](https://github.com/JstnMcBrd/ray-tracer/pull/87), [#91](https://github.com/JstnMcBrd/ray-tracer/pull/91))
 - **Breaking:** manage project with uv ([#88](https://github.com/JstnMcBrd/ray-tracer/pull/88))
 - **Breaking:** drop support for Python 3.11 ([#212](https://github.com/JstnMcBrd/ray-tracer/pull/212))
 
