@@ -6,7 +6,7 @@ from secrets import choice
 from string import ascii_letters
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array3D
 from PIL import Image
 
 COLOR_MODE = "RGB"
@@ -29,7 +29,7 @@ def assert_supported_extension(output_file_path: str) -> None:
 		sys.exit(1)
 
 
-def export(screen: NDArray[np.float64], output_file_path: str) -> None:
+def export(screen: Array3D[np.float64], output_file_path: str) -> None:
 	"""Write the screen to a file using the encoding of the file extension."""
 	height, width, depth = screen.shape
 

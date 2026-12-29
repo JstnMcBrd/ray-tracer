@@ -1,7 +1,7 @@
 """Contains methods for shading objects."""
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D
 
 from objects import Object
 from scene import Scene
@@ -10,11 +10,11 @@ from scene import Scene
 def shade(
 	scene: Scene,
 	obj: Object,
-	position: NDArray[np.float64],
-	view_direction: NDArray[np.float64],
+	position: Array1D[np.float64],
+	view_direction: Array1D[np.float64],
 	shadow: bool,
-	reflected_color: NDArray[np.float64],
-) -> NDArray[np.float64]:
+	reflected_color: Array1D[np.float64],
+) -> Array1D[np.float64]:
 	"""
 	Apply [Phong shading](https://en.wikipedia.org/wiki/Phong_shading) to the object.
 

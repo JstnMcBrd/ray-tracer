@@ -1,19 +1,27 @@
 """Classes to define the properties and behaviors of rays."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D
 
 from vector import magnitude
+
+if TYPE_CHECKING:
+	# Importing at runtime would cause a circular import
+	from objects import Object
 
 
 class Ray:
 	"""Represents a semi-infinite line."""
 
-	origin: NDArray[np.float64]
-	direction: NDArray[np.float64]
+	origin: Array1D[np.float64]
+	direction: Array1D[np.float64]
 
 	def __init__(
-		self, origin: NDArray[np.float64], direction: NDArray[np.float64]
+		self, origin: Array1D[np.float64], direction: Array1D[np.float64]
 	) -> None:
 		"""Initialize an instance of Ray."""
 		self.origin = origin
@@ -23,13 +31,12 @@ class Ray:
 class RayCollision:
 	"""Contains information about the collision of a ray with an object."""
 
-	# obj: Object # would cause a circular import
+	obj: Object
 	ray: Ray
-	position: NDArray[np.float64]
+	position: Array1D[np.float64]
 	distance: float
 
-	# obj: Object would cause a circular import
-	def __init__(self, obj, ray: Ray, position: NDArray[np.float64]) -> None:
+	def __init__(self, obj: Object, ray: Ray, position: Array1D[np.float64]) -> None:
 		"""Initialize an instance of RayCollision."""
 		self.obj = obj
 		self.ray = ray
