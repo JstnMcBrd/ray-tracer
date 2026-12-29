@@ -1,7 +1,7 @@
 [project]
 name = "ray-tracer"
 version = "5.0.0-beta"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "numpy==2.6.0",
     "pillow==13.0.0",

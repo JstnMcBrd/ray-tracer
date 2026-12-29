@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade to Python 3.15 ([#86](https://github.com/JstnMcBrd/ray-tracer/pull/86), [#239](https://github.com/JstnMcBrd/ray-tracer/pull/239))
 - Format code with `ruff` ([#87](https://github.com/JstnMcBrd/ray-tracer/pull/87), [#91](https://github.com/JstnMcBrd/ray-tracer/pull/91))
 - **Breaking:** manage project with uv ([#88](https://github.com/JstnMcBrd/ray-tracer/pull/88))
-- **Breaking:** drop support for Python 3.11 ([#212](https://github.com/JstnMcBrd/ray-tracer/pull/212))
+- **Breaking:** drop support for Python 3.11-3.13 ([#212](https://github.com/JstnMcBrd/ray-tracer/pull/212), [#246](https://github.com/JstnMcBrd/ray-tracer/pull/246))
 
 ### Added
 
@@ -99,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** refactor to use `snack_case` instead of `camelCase` ([#2](https://github.com/JstnMcBrd/ray-tracer/pull/2))
+- **Breaking:** refactor to use `snake_case` instead of `camelCase` ([#2](https://github.com/JstnMcBrd/ray-tracer/pull/2))
 - Reorganize code ([#2](https://github.com/JstnMcBrd/ray-tracer/pull/2))
 - Rename project from `CS-455-Ray-Tracer` to `ray-tracer` ([#3](https://github.com/JstnMcBrd/ray-tracer/pull/3))
 - Improve example image in README ([#3](https://github.com/JstnMcBrd/ray-tracer/pull/3))
