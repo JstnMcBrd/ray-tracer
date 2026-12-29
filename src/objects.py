@@ -1,7 +1,7 @@
 """Definitions for all supported objects and their behavior."""
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D
 
 from lib._itertools import closed_pairwise
 from ray import Ray, RayCollision
@@ -15,12 +15,12 @@ class Object:
 	ambient_coefficient: float = 0
 	diffuse_coefficient: float = 0
 	specular_coefficient: float = 0
-	diffuse_color: NDArray[np.float64] = np.array([0, 0, 0])
-	specular_color: NDArray[np.float64] = np.array([0, 0, 0])
+	diffuse_color: Array1D[np.float64] = np.zeros(3)
+	specular_color: Array1D[np.float64] = np.zeros(3)
 	gloss_coefficient: float = 0
 	reflectivity: float = 0
 
-	def normal(self, point: NDArray[np.float64]) -> NDArray[np.float64]:
+	def normal(self, point: Array1D[np.float64]) -> Array1D[np.float64]:
 		"""
 		Return the "up" direction from the point on the object.
 
@@ -36,11 +36,11 @@ class Object:
 class Plane(Object):
 	"""The specific values necessary for Planes."""
 
-	_normal: NDArray[np.float64]
+	_normal: Array1D[np.float64]
 	_distance_from_origin: float
 
 	def __init__(
-		self, position: NDArray[np.float64], normal: NDArray[np.float64]
+		self, position: Array1D[np.float64], normal: Array1D[np.float64]
 	) -> None:
 		"""Initialize an instance of Plane."""
 		super().__init__()
@@ -48,7 +48,7 @@ class Plane(Object):
 		self._normal = normalized(normal)
 		self._distance_from_origin = -1 * np.dot(normal, position)
 
-	def normal(self, point: NDArray[np.float64] | None = None) -> NDArray[np.float64]:
+	def normal(self, point: Array1D[np.float64] | None = None) -> Array1D[np.float64]:
 		"""Return the "up" direction, which is the same for every point."""
 		return self._normal
 
@@ -71,12 +71,12 @@ class Plane(Object):
 class Circle(Object):
 	"""The specific values necessary for Circles."""
 
-	position: NDArray[np.float64]
+	position: Array1D[np.float64]
 	radius: float
 	_plane: Plane
 
 	def __init__(
-		self, position: NDArray[np.float64], normal: NDArray[np.float64], radius: float
+		self, position: Array1D[np.float64], normal: Array1D[np.float64], radius: float
 	) -> None:
 		"""Initialize an instance of Circle."""
 		super().__init__()
@@ -87,7 +87,7 @@ class Circle(Object):
 		normal = normalized(normal)
 		self._plane = Plane(position, normal)
 
-	def normal(self, point: NDArray[np.float64] | None = None) -> NDArray[np.float64]:
+	def normal(self, point: Array1D[np.float64] | None = None) -> Array1D[np.float64]:
 		"""Return the "up" direction, which is the same for every point."""
 		return self._plane.normal(point)
 
@@ -116,12 +116,12 @@ class Polygon(Object):
 	X_AXIS_SHIFT = 0.01
 	"To make sure no flattened relative vertices lie on the x-axis."
 
-	_vertices: list[NDArray[np.float64]]
+	_vertices: list[Array1D[np.float64]]
 	_plane: Plane
-	_plane_dominant_coord: int
-	_flattened_vertices: list[NDArray[np.float64]]
+	_plane_dominant_coord: np.int64
+	_flattened_vertices: list[Array1D[np.float64]]
 
-	def __init__(self, vertices: list[NDArray[np.float64]]) -> None:
+	def __init__(self, vertices: list[Array1D[np.float64]]) -> None:
 		"""Initialize an instance of Polygon."""
 		super().__init__()
 
@@ -137,14 +137,14 @@ class Polygon(Object):
 		self._plane = Plane(self._vertices[0], _normal)
 
 		# Project all the vertices onto a 2D plane for future intersection calculations
-		self._plane_dominant_coord: int = np.where(
+		self._plane_dominant_coord = np.where(
 			np.abs(_normal) == np.max(np.abs(_normal)),
 		)[0][0]
 		self._flattened_vertices = [
 			np.delete(v, self._plane_dominant_coord) for v in self._vertices
 		]
 
-	def normal(self, point: NDArray[np.float64] | None = None) -> NDArray[np.float64]:
+	def normal(self, point: Array1D[np.float64] | None = None) -> Array1D[np.float64]:
 		"""Return the "up" direction, which is the same for every point."""
 		return self._plane.normal(point)
 
@@ -214,7 +214,7 @@ class Triangle(Polygon):
 
 	_flattened_area: float
 
-	def __init__(self, vertices: list[NDArray[np.float64]]) -> None:
+	def __init__(self, vertices: list[Array1D[np.float64]]) -> None:
 		"""Initialize an instance of Triangle."""
 		super().__init__(vertices)
 
@@ -267,7 +267,7 @@ class Triangle(Polygon):
 		return RayCollision(self, ray, intersection)
 
 	@staticmethod
-	def area(vertices: list[NDArray[np.float64]]) -> float:
+	def area(vertices: list[Array1D[np.float64]]) -> float:
 		"""Given the three vertices, return the area of the enclosed triangle."""
 		if len(vertices) != Triangle.REQUIRED_VERTICES:
 			raise ValueError(
@@ -286,16 +286,16 @@ class Triangle(Polygon):
 class Sphere(Object):
 	"""The specific values necessary for Spheres."""
 
-	position: NDArray[np.float64]
+	position: Array1D[np.float64]
 	radius: float
 
-	def __init__(self, position: NDArray[np.float64], radius: float) -> None:
+	def __init__(self, position: Array1D[np.float64], radius: float) -> None:
 		"""Initialize an instance of Sphere."""
 		super().__init__()
 		self.position = position
 		self.radius = radius
 
-	def normal(self, point: NDArray[np.float64]) -> NDArray[np.float64]:
+	def normal(self, point: Array1D[np.float64]) -> Array1D[np.float64]:
 		"""Return the "up" direction from the point on the object."""
 		return normalized(point - self.position)
 

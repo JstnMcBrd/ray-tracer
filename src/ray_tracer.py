@@ -2,19 +2,15 @@
 
 from math import tan
 from multiprocessing import Pool, cpu_count
-from typing import TYPE_CHECKING
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D, Array3D
 from tqdm import tqdm
 
 from ray import Ray
 from scene import Camera, Scene
 from shader import shade
 from vector import normalized
-
-if TYPE_CHECKING:
-	from collections.abc import Iterable
 
 FADE_LIMIT = 0.01
 "Fading limit for reflections"
@@ -25,7 +21,7 @@ COLLISION_NORMAL_OFFSET = 0.01
 
 def ray_trace(
 	scene: Scene, width: int, height: int, reflection_limit: int, progress_bar: bool
-) -> NDArray[np.float64]:
+) -> Array3D[np.float64]:
 	"""
 	Ray traces the given scene.
 
@@ -56,7 +52,7 @@ def ray_trace(
 
 	with Pool(cpu_count()) as pool:
 		# Start a process for ray-tracing each pixel
-		processes: Iterable = pool.imap(_ray_trace_pixel_tuple, tuple_inputs)
+		processes = pool.imap(_ray_trace_pixel_tuple, tuple_inputs)
 		if progress_bar:
 			processes = tqdm(processes, total=len(tuple_inputs))
 
@@ -76,10 +72,10 @@ def _ray_trace_pixel_tuple(
 		int,
 		int,
 		int,
-		NDArray[np.float64],
-		NDArray[np.float64],
+		Array1D[np.float64],
+		Array1D[np.float64],
 	],
-) -> NDArray[np.float64]:
+) -> Array1D[np.float64]:
 	"""Unpacks the tuple input for _ray_trace_pixel and returns the result."""
 	return _ray_trace_pixel(*tuple_input)
 
@@ -89,9 +85,9 @@ def _ray_trace_pixel(
 	reflection_limit: int,
 	x: int,
 	y: int,
-	window_to_viewport_size_ratio: NDArray[np.float64],
-	half_window_size: NDArray[np.float64],
-) -> NDArray[np.float64]:
+	window_to_viewport_size_ratio: Array1D[np.float64],
+	half_window_size: Array1D[np.float64],
+) -> Array1D[np.float64]:
 	"""Retrieve the color for a given pixel."""
 	# Find the world point of the pixel, relative to the camera's position
 	viewport_point = np.array([x, y])
@@ -112,14 +108,14 @@ def _ray_trace_pixel(
 def _get_color(
 	scene: Scene,
 	reflection_limit: int,
-	origin: NDArray[np.float64],
-	direction: NDArray[np.float64],
+	origin: Array1D[np.float64],
+	direction: Array1D[np.float64],
 	fade: float = 1.0,
 	reflections: int = 0,
-) -> NDArray[np.float64]:
+) -> Array1D[np.float64]:
 	"""Recursively cast rays to retrieve the color for the original ray collision."""
 	if fade <= FADE_LIMIT or reflections > reflection_limit:
-		return np.array([0, 0, 0])
+		return np.zeros(3)
 
 	# Initialize and cast the ray
 	ray = Ray(origin, direction)
@@ -161,7 +157,7 @@ def _get_color(
 	return scene.background_color
 
 
-def _is_in_shadow(scene: Scene, point: NDArray[np.float64]) -> bool:
+def _is_in_shadow(scene: Scene, point: Array1D[np.float64]) -> bool:
 	"""Casts a ray toward the light source to determine if the point is in shadow."""
 	ray = Ray(point, scene.light_direction)
 	collision = scene.cast_ray(ray)
@@ -169,8 +165,8 @@ def _is_in_shadow(scene: Scene, point: NDArray[np.float64]) -> bool:
 
 
 def _get_window_size(
-	viewport_size: NDArray[np.int64], focal_length: float, field_of_view: float
-) -> NDArray[np.float64]:
+	viewport_size: Array1D[np.int64], focal_length: float, field_of_view: float
+) -> Array1D[np.float64]:
 	"""Return the window size, given the camera properties."""
 	x = focal_length * tan(np.deg2rad(field_of_view / 2)) * 2
 	y = x * viewport_size[1] / viewport_size[0]
@@ -178,10 +174,10 @@ def _get_window_size(
 
 
 def _viewport_to_window(
-	viewport_point: NDArray[np.float64],
-	window_to_viewport_size_ratio: NDArray[np.float64],
-	half_window_size: NDArray[np.float64],
-) -> NDArray[np.float64]:
+	viewport_point: Array1D[np.int64],
+	window_to_viewport_size_ratio: Array1D[np.float64],
+	half_window_size: Array1D[np.float64],
+) -> Array1D[np.float64]:
 	"""Convert a point on the viewport to a point on the window."""
 	window_point = viewport_point * window_to_viewport_size_ratio - half_window_size
 	# The -1 seems necessary to orient it correctly
@@ -190,8 +186,8 @@ def _viewport_to_window(
 
 
 def _window_to_relative_world(
-	window_point: NDArray[np.float64], camera: Camera
-) -> NDArray[np.float64]:
+	window_point: Array1D[np.float64], camera: Camera
+) -> Array1D[np.float64]:
 	"""Convert a point on the window to world point (relative to the camera)."""
 	axes = np.array([camera.right, camera.up, camera.forward])
 	return camera.relative_look_at + np.dot(window_point, axes)

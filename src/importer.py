@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D
 
 from objects import Circle, Object, Plane, Polygon, Sphere, Triangle
 from scene import Camera, Scene
@@ -304,7 +304,7 @@ def _validate_position_vector(
 	json_value: Any | None,
 	default: list[float] | None = None,
 	error_prefix: str = "Position",
-) -> NDArray[np.float64]:
+) -> Array1D[np.float64]:
 	"""Import a list as a position vector."""
 	json_value = _validate_list(
 		json_value,
@@ -325,7 +325,7 @@ def _validate_direction_vector(
 	json_value: Any | None,
 	default: list[float] | None = None,
 	error_prefix: str = "Direction",
-) -> NDArray[np.float64]:
+) -> Array1D[np.float64]:
 	"""Import a list as a direction vector, verifying it is normalized."""
 	json_value = _validate_list(
 		json_value,
@@ -360,7 +360,7 @@ def _validate_color_vector(
 	json_value: Any | None,
 	default: list[float] | None = None,
 	error_prefix: str = "Color",
-) -> NDArray[np.float64]:
+) -> Array1D[np.float64]:
 	"""Import a list as a color vector, verifying the proper range of values."""
 	json_value = _validate_list(
 		json_value,

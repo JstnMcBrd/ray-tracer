@@ -1,7 +1,7 @@
 """Classes that define the scene to be ray traced."""
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import Array1D
 
 from objects import Object
 from ray import Ray, RayCollision
@@ -11,19 +11,19 @@ from vector import magnitude, normalized
 class Camera:
 	"""Defines the camera position, orientation, and other settings."""
 
-	position: NDArray[np.float64]
+	position: Array1D[np.float64]
 	field_of_view: float
-	relative_look_at: NDArray[np.float64]
+	relative_look_at: Array1D[np.float64]
 	focal_length: float
-	forward: NDArray[np.floating]
-	up: NDArray[np.floating]
-	right: NDArray[np.floating]
+	forward: Array1D[np.float64]
+	up: Array1D[np.float64]
+	right: Array1D[np.float64]
 
 	def __init__(
 		self,
-		camera_look_at: NDArray[np.float64],
-		camera_look_from: NDArray[np.float64],
-		camera_look_up: NDArray[np.float64],
+		camera_look_at: Array1D[np.float64],
+		camera_look_from: Array1D[np.float64],
+		camera_look_up: Array1D[np.float64],
 		field_of_view: float,
 	) -> None:
 		"""Initialize an instance of Camera."""
@@ -42,19 +42,19 @@ class Scene:
 	"""Defines the entire scene and all objects within it."""
 
 	camera: Camera
-	light_direction: NDArray[np.float64]
-	light_color: NDArray[np.float64]
-	ambient_light_color: NDArray[np.float64]
-	background_color: NDArray[np.float64]
+	light_direction: Array1D[np.float64]
+	light_color: Array1D[np.float64]
+	ambient_light_color: Array1D[np.float64]
+	background_color: Array1D[np.float64]
 	objects: list[Object]
 
 	def __init__(
 		self,
 		camera: Camera,
-		light_direction: NDArray[np.float64],
-		light_color: NDArray[np.float64],
-		ambient_light_color: NDArray[np.float64],
-		background_color: NDArray[np.float64],
+		light_direction: Array1D[np.float64],
+		light_color: Array1D[np.float64],
+		ambient_light_color: Array1D[np.float64],
+		background_color: Array1D[np.float64],
 		objects: list[Object],
 	) -> None:
 		"""Initialize an instance of Scene."""
